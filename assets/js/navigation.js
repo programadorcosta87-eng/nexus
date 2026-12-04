@@ -1,37 +1,7 @@
-document.addEventListener('DOMContentLoaded', () => {
-    const navLinks = document.querySelectorAll('.sidebar nav ul li a');
-    const pageContent = document.getElementById('page-content');
-
-    // Default load
-    loadPage('dashboard');
-
-    navLinks.forEach(link => {
-        link.addEventListener('click', (e) => {
-            e.preventDefault();
-
-            navLinks.forEach(l => l.classList.remove('active'));
-            link.classList.add('active');
-
-            const page = link.getAttribute('data-page');
-            loadPage(page);
-        });
-    });
-
-    function loadPage(page) {
-        pageContent.innerHTML = ''; // Clear previous content
-
-        switch(page) {
-            case 'dashboard':
-                Renderer.renderDashboard();
-                break;
-            case 'servers':
-                Renderer.renderServers();
-                break;
-            case 'settings':
-                Renderer.renderSettings();
-                break;
-            default:
-                pageContent.innerHTML = `<h1>Página: ${page.charAt(0).toUpperCase() + page.slice(1)}</h1><p>Conteúdo da seção ${page} em desenvolvimento.</p>`;
-        }
-    }
-});
+const Navigation = (() => {
+  const labels={dashboard:"Visão geral",monitoring:"Monitoramento",servers:"Servidores",network:"Rede",analysis:"Análises",activities:"Atividades",reports:"Relatórios",settings:"Configurações"};
+  let current="dashboard";
+  function navigate(page){if(!labels[page])page="dashboard";current=page;document.querySelectorAll("[data-page]").forEach(link=>{const active=link.dataset.page===page;link.classList.toggle("active",active);if(active)link.setAttribute("aria-current","page");else link.removeAttribute("aria-current");});document.getElementById("current-section").textContent=labels[page];Renderer.render(page);document.getElementById("page-content").focus({preventScroll:true});}
+  function init(){document.querySelectorAll("[data-page]").forEach(link=>link.addEventListener("click",event=>{event.preventDefault();const page=link.dataset.page;if(location.hash!=="#"+page)history.replaceState(null,"","#"+page);navigate(page);}));window.addEventListener("hashchange",()=>navigate(location.hash.slice(1)));navigate(location.hash.slice(1)||"dashboard");}
+  return {init,navigate,get current(){return current;},labels};
+})();
