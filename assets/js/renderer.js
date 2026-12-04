@@ -1,78 +1,22 @@
-const Renderer = {
-    renderDashboard: () => {
-        const pageContent = document.getElementById('page-content');
-        pageContent.innerHTML = `
-            <h1>Visão Geral</h1>
-            <div class="dashboard-grid">
-                <div class="card">
-                    <div class="card-title">CPU</div>
-                    <div class="card-value" id="cpu-value">${DataSimulator.history.cpu[DataSimulator.history.cpu.length - 1]}%</div>
-                    <div class="chart-container"><canvas id="cpu-chart"></canvas></div>
-                </div>
-                <div class="card">
-                    <div class="card-title">Memória</div>
-                    <div class="card-value" id="mem-value">${DataSimulator.history.memory[DataSimulator.history.memory.length - 1]}%</div>
-                    <div class="chart-container"><canvas id="mem-chart"></canvas></div>
-                </div>
-            </div>
-        `;
-
-        Renderer.updateDashboardCharts();
-    },
-
-    updateDashboardCharts: () => {
-        NexusCharts.drawLineChart('cpu-chart', DataSimulator.history.cpu, 'rgb(0, 242, 255)');
-        NexusCharts.drawLineChart('mem-chart', DataSimulator.history.memory, 'rgb(255, 0, 255)');
-    },
-
-    renderServers: () => {
-        const pageContent = document.getElementById('page-content');
-        const servers = DataSimulator.getServers();
-
-        pageContent.innerHTML = '<h1>Servidores</h1><table class="data-table"><thead><tr><th style="border-radius: var(--radius) 0 0 var(--radius);">Nome</th><th>Status</th><th>CPU</th><th style="border-radius: 0 var(--radius) var(--radius) 0;">Memória</th></tr></thead><tbody id="server-table-body"></tbody></table>';
-
-        const tbody = document.getElementById('server-table-body');
-
-        servers.forEach(s => {
-            const tr = document.createElement('tr');
-            tr.innerHTML = `
-                <td style="font-weight:600;">${s.name}</td>
-                <td><span class="status-badge ${s.status.toLowerCase()}">${s.status}</span></td>
-                <td>${s.cpu}%</td>
-                <td>${s.mem}%</td>
-            `;
-            tbody.appendChild(tr);
-        });
-    },
-
-    renderSettings: () => {
-        const pageContent = document.getElementById('page-content');
-        pageContent.innerHTML = `
-            <h1>Configurações</h1>
-            <div class="card" style="max-width: 500px;">
-                <h3 style="margin-bottom: 20px; color: var(--primary);">Preferências do Sistema</h3>
-                <div style="margin-bottom: 20px;">
-                    <label style="display: block; margin-bottom: 10px; color: var(--text-dim);">Intervalo de Atualização (ms):</label>
-                    <input type="number" id="update-interval" value="${SettingsManager.settings.updateInterval}" class="input-field">
-                </div>
-                <button id="save-settings" class="btn btn-primary">Salvar Alterações</button>
-            </div>
-        `;
-
-        document.getElementById('save-settings').addEventListener('click', () => {
-            const interval = parseInt(document.getElementById('update-interval').value);
-            SettingsManager.save({ updateInterval: interval });
-
-            // Feedback Visual
-            const btn = document.getElementById('save-settings');
-            const originalText = btn.textContent;
-            btn.textContent = 'Salvo!';
-            btn.style.backgroundColor = '#00ff64';
-
-            setTimeout(() => {
-                btn.textContent = originalText;
-                btn.style.backgroundColor = '';
-            }, 2000);
-        });
-    }
-};
+const Renderer = (() => {
+  const el=id=>document.getElementById(id);
+  const esc=value=>String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const heading=(eyebrow,title,desc,actions="")=>'<div class="page-heading"><div><div class="eyebrow">'+eyebrow+'</div><h1>'+title+'</h1><p>'+desc+'</p></div><div class="heading-actions">'+actions+'</div></div>';
+  const notice='<div class="notice"><b>Modo demonstrativo:</b> os indicadores desta versão são gerados localmente no navegador. Nenhum servidor, equipamento ou rede real está sendo consultado.</div>';
+  const stat=(label,value,foot,icon)=>'<article class="stat-card"><div class="stat-top"><span>'+label+'</span><span class="stat-icon">'+icon+'</span></div><div class="stat-value">'+value+'</div><div class="stat-foot">'+foot+'</div></article>';
+  function dashboard(){const d=DataSimulator.snapshot();return notice+heading("CENTRAL DE OPERAÇÕES","Visão geral","Resumo dos indicadores e da atividade do ambiente demonstrativo.",'<button class="btn btn-primary" data-action="refresh">Atualizar agora</button>')+'<div class="stats-grid">'+stat("Uso de CPU",d.cpu+"%","Amostra local · variável","⌁")+stat("Memória",d.memory+"%","Amostra local · variável","▤")+stat("Tráfego de rede",d.network+" KB/s","Valor ilustrativo","⌘")+stat("Servidores cadastrados",d.servers.length,"Registros fictícios","▦")+'</div><div class="content-grid"><section class="panel"><div class="panel-head"><h2>Desempenho do ambiente</h2><span class="legend"><span><i style="background:#39d9ee"></i>CPU</span><span><i style="background:#8b83ff"></i>Memória</span></span></div><div class="chart-wrap"><canvas id="overview-chart" aria-label="Gráfico demonstrativo de desempenho"></canvas></div></section><section class="panel"><div class="panel-head"><h2>Servidores de exemplo</h2><small>'+d.servers.length+' registros</small></div>'+serverList(d.servers.slice(0,4))+'</section></div><section class="panel"><div class="panel-head"><h2>Atividade recente</h2><small>Eventos desta sessão</small></div>'+activityList(d.activities.slice(0,5))+'</section>';}
+  function serverList(items){return '<div class="server-list">'+items.map(s=>'<div class="server-row"><div class="server-glyph">▣</div><div class="server-meta"><b>'+esc(s.name)+'</b><small>'+esc(s.region)+' · CPU '+s.cpu+'%</small></div><span class="pill '+(s.status==="Atenção"?"warn":"")+'">'+esc(s.status)+'</span></div>').join("")+'</div>';}
+  function activityList(items){return items.length?'<div class="activity-list">'+items.map(a=>'<div class="activity-item"><i class="activity-mark"></i><div><b>'+esc(a.title)+'</b><small>'+esc(a.detail)+' · '+esc(a.time)+'</small></div></div>').join("")+'</div>':'<div class="empty-state">Nenhuma atividade registrada nesta sessão. Atualize os dados para gerar eventos.</div>';}
+  function table(rows){return '<div class="table-wrap"><table class="data-table"><thead><tr><th>Servidor</th><th>Região</th><th>Status</th><th>CPU</th><th>Memória</th><th>Disponibilidade</th></tr></thead><tbody>'+rows.map(s=>'<tr><td><b>'+esc(s.name)+'</b></td><td>'+esc(s.region)+'</td><td><span class="pill '+(s.status==="Atenção"?"warn":"")+'">'+esc(s.status)+'</span></td><td>'+s.cpu+'%</td><td>'+s.memory+'%</td><td>'+esc(s.uptime)+'</td></tr>').join("")+'</tbody></table></div>';}
+  function monitoring(){const d=DataSimulator.snapshot();return notice+heading("OBSERVABILIDADE","Monitoramento","Acompanhe as métricas geradas pelo simulador local.")+'<div class="stats-grid">'+stat("CPU",d.cpu+"%","Última amostra","⌁")+stat("Memória",d.memory+"%","Última amostra","▤")+stat("Rede",d.network+" KB/s","Última amostra","⌘")+stat("Atualização",SettingsManager.settings.updateInterval/1000+" s","Intervalo configurado","◷")+'</div><div class="content-grid"><section class="panel"><div class="panel-head"><h2>CPU — histórico</h2><small>Percentual ilustrativo</small></div><div class="chart-wrap"><canvas id="cpu-chart"></canvas></div></section><section class="panel"><div class="panel-head"><h2>Memória — histórico</h2><small>Percentual ilustrativo</small></div><div class="chart-wrap"><canvas id="memory-chart"></canvas></div></section></div>';}
+  function servers(){return notice+heading("INFRAESTRUTURA","Servidores","Inventário fictício para demonstração da interface.")+'<section class="panel"><div class="panel-head"><h2>Inventário</h2><small>'+DataSimulator.getServers().length+' itens</small></div>'+table(DataSimulator.getServers())+'</section>';}
+  function network(){const d=DataSimulator.snapshot();return notice+heading("CONECTIVIDADE","Rede","Visualização de tráfego ilustrativo, sem medição de rede real.")+'<div class="stats-grid">'+stat("Tráfego atual",d.network+" KB/s","Amostra simulada","⌘")+stat("Pico da sessão",Math.max(...d.history.network)+" KB/s","Máximo do histórico local","↗")+stat("Amostras",d.history.network.length,"Pontos armazenados em memória","◷")+stat("Estado","Demo","Sem sondas ou agentes instalados","◎")+'</div><section class="panel"><div class="panel-head"><h2>Tráfego ao longo da sessão</h2></div><div class="chart-wrap"><canvas id="network-chart"></canvas></div></section>';}
+  function analysis(){const d=DataSimulator.snapshot(),avg=a=>Math.round(a.reduce((x,y)=>x+y,0)/a.length);return notice+heading("INTELIGÊNCIA","Análises","Resumo estatístico calculado sobre as amostras desta sessão.")+'<div class="stats-grid">'+stat("CPU média",avg(d.history.cpu)+"%","Média das amostras locais","⌁")+stat("Memória média",avg(d.history.memory)+"%","Média das amostras locais","▤")+stat("Rede média",avg(d.history.network)+" KB/s","Média das amostras locais","⌘")+stat("Pico de CPU",Math.max(...d.history.cpu)+"%","Maior amostra local","↗")+'</div><section class="panel"><div class="panel-head"><h2>Resumo técnico</h2></div><p class="stat-foot">As estatísticas são calculadas no navegador e reiniciam quando a página é recarregada. Não representam SLA, telemetria, disponibilidade nem desempenho de infraestrutura real.</p></section>';}
+  function activities(){return heading("REGISTRO","Atividades","Eventos gerados durante a sessão atual.")+'<section class="panel">'+activityList(DataSimulator.getActivities())+'</section>';}
+  function reports(){return heading("EXPORTAÇÃO","Relatórios","Exporte os dados demonstrativos em formato CSV.")+'<section class="panel"><div class="panel-head"><h2>Relatório de servidores</h2><small>CSV · compatível com Excel</small></div><p class="stat-foot">O arquivo contém somente os registros de demonstração exibidos nesta aplicação.</p><button class="btn btn-primary" data-action="export-servers">Exportar servidores CSV</button></section><section class="panel" style="margin-top:14px"><div class="panel-head"><h2>Relatório de métricas</h2><small>CSV · histórico da sessão</small></div><button class="btn" data-action="export-metrics">Exportar métricas CSV</button></section>';}
+  function settings(){const s=SettingsManager.settings;return heading("PREFERÊNCIAS","Configurações","Ajuste a atualização automática e as preferências locais.")+'<section class="panel settings-form"><div class="field"><label for="update-interval">Intervalo de atualização (milissegundos)</label><input id="update-interval" type="number" min="1000" max="60000" step="500" value="'+s.updateInterval+'"><small>Permitido: 1.000 a 60.000 ms. Os dados continuam sendo demonstrativos.</small></div><div class="field"><label for="animations">Animações</label><select id="animations"><option value="true" '+(s.animationsEnabled?"selected":"")+'>Ativadas</option><option value="false" '+(!s.animationsEnabled?"selected":"")+'>Desativadas</option></select></div><div><button class="btn btn-primary" data-action="save-settings">Salvar configurações</button> <button class="btn" data-action="reset-settings">Restaurar padrão</button></div></section>';}
+  function render(page){const views={dashboard,monitoring,servers,network,analysis,activities,reports,settings};el("page-content").innerHTML=(views[page]||dashboard)();draw(page);}
+  function draw(page){const d=DataSimulator.snapshot();if(page==="dashboard"){NexusCharts.drawLineChart("overview-chart",d.history.cpu,"#39d9ee","%");}if(page==="monitoring"){NexusCharts.drawLineChart("cpu-chart",d.history.cpu,"#39d9ee","%");NexusCharts.drawLineChart("memory-chart",d.history.memory,"#8b83ff","%");}if(page==="network")NexusCharts.drawLineChart("network-chart",d.history.network,"#39d9ee"," KB/s");}
+  function filter(query){const q=query.trim().toLocaleLowerCase("pt-BR");document.querySelectorAll("#page-content .data-table tbody tr,#page-content .server-row,#page-content .activity-item").forEach(node=>node.hidden=!!q&&!node.textContent.toLocaleLowerCase("pt-BR").includes(q));}
+  return {render,filter};
+})();
