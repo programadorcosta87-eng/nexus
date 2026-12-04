@@ -1,10 +1,10 @@
 document.addEventListener("DOMContentLoaded",()=>{
   const clock=document.getElementById("clock"),search=document.getElementById("global-search"),refreshButton=document.getElementById("refresh-button");
-  let timer=null,paused=false;
+  let timer=null;
   function toast(message){const region=document.getElementById("toast-region"),node=document.createElement("div");node.className="toast";node.textContent=message;region.appendChild(node);setTimeout(()=>node.remove(),3200);}
   function tickClock(){clock.textContent=new Date().toLocaleTimeString("pt-BR");}
   function refresh(){DataSimulator.refresh();Renderer.render(Navigation.current);toast("Amostras demonstrativas atualizadas.");}
-  function startTimer(){if(timer)clearInterval(timer);timer=setInterval(()=>{if(!paused){DataSimulator.refresh();if(["dashboard","monitoring","network","analysis","servers","activities"].includes(Navigation.current))Renderer.render(Navigation.current);}},SettingsManager.settings.updateInterval);}
+  function startTimer(){if(timer)clearInterval(timer);timer=setInterval(()=>{DataSimulator.refresh();if(["dashboard","monitoring","network","analysis","servers","activities"].includes(Navigation.current))Renderer.render(Navigation.current);},SettingsManager.settings.updateInterval);}
   function csvDownload(name,rows){const csv=rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(";")).join("\r\n");const blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);toast("Relatório exportado.");}
   document.addEventListener("click",event=>{const button=event.target.closest("[data-action]");if(!button)return;const action=button.dataset.action;try{
     if(action==="refresh")refresh();
