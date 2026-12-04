@@ -21,4 +21,4 @@ jobs:
         with:
           node-version: 22
       - name: Validate project
-        run: node scripts/validate.mjs
+        run: node scripts/validate.mjs && node scripts/runtime-tests.mjs
