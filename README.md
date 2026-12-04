@@ -1,19 +1,38 @@
-# NEXUS - Digital Intelligence Dashboard
+# NEXUS — Central de Operações
 
-## Setup
-Este é um projeto web estático. Não requer instalação de dependências ou build process.
+Dashboard web responsivo em HTML, CSS e JavaScript puro. Não utiliza framework, processo de build ou dependências externas.
 
-## Como Executar
-1. Clone este repositório.
-2. Abra o arquivo `index.html` em qualquer navegador moderno.
+## Funcionalidades disponíveis
 
-## Como Publicar na Vercel
-1. Crie um novo projeto na Vercel conectado a este repositório.
-2. Nas configurações de Build & Development, deixe os campos vazios (Framework Preset: Other).
-3. A Vercel servirá os arquivos estáticos diretamente.
+- Visão geral com indicadores e gráficos demonstrativos.
+- Páginas de monitoramento, servidores, rede, análises e atividades.
+- Navegação por menu e endereço (hash).
+- Pesquisa/filtro na página atual.
+- Atualização automática configurável.
+- Preferências salvas no armazenamento local do navegador.
+- Exportação de inventário e métricas em CSV.
+- Layout adaptável a celulares, tablets e computadores.
 
-## Aviso
-Este é um projeto demonstrativo. Todos os dados são simulados localmente.
+## Executar
+
+Abra `index.html` em um navegador moderno ou publique os arquivos estáticos em qualquer hospedagem. Na Vercel, selecione **Other** e deixe o comando de build vazio.
+
+## Importante: dados demonstrativos
+
+Esta versão não está conectada a servidores, agentes, SNMP, APIs de nuvem ou serviços externos. CPU, memória, rede e inventário são dados gerados localmente para demonstrar a interface. Não use esses números para decisões operacionais.
+
+Para monitoramento real, será necessário configurar um backend seguro e agentes/fontes de telemetria. Credenciais não devem ser colocadas no JavaScript público nem versionadas no Git.
+
+## Segurança e privacidade
+
+- Nenhuma chave, senha ou token é necessário para executar esta versão.
+- Preferências são armazenadas somente no navegador, via localStorage.
+- Não há envio de dados a serviços externos.
+
+## Publicação
+
+Repositório estático compatível com Vercel, GitHub Pages e hospedagens de arquivos estáticos.
 
 ## Licença
+
 MIT
