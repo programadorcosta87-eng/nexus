@@ -1,56 +1,52 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NEXUS | Digital Intelligence Dashboard</title>
-    <link rel="stylesheet" href="assets/css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="NEXUS — painel demonstrativo de inteligência e monitoramento.">
+  <title>NEXUS | Central de Operações</title>
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-    <div class="app-container">
-        <!-- Sidebar -->
-        <aside class="sidebar">
-            <div class="logo">NEXUS</div>
-            <nav>
-                <ul>
-                    <li><a href="#" class="active" data-page="dashboard">Visão Geral</a></li>
-                    <li><a href="#" data-page="monitoring">Monitoramento</a></li>
-                    <li><a href="#" data-page="servers">Servidores</a></li>
-                    <li><a href="#" data-page="network">Rede</a></li>
-                    <li><a href="#" data-page="analysis">Análises</a></li>
-                    <li><a href="#" data-page="activities">Atividades</a></li>
-                    <li><a href="#" data-page="reports">Relatórios</a></li>
-                    <li><a href="#" data-page="settings">Configurações</a></li>
-                </ul>
-            </nav>
-        </aside>
-
-        <!-- Main Content -->
-        <main class="content">
-            <header class="header">
-                <div class="search-box">
-                    <input type="text" placeholder="Pesquisar...">
-                </div>
-                <div class="user-info">
-                    <span id="clock">00:00:00</span>
-                    <div class="profile-avatar"></div>
-                </div>
-            </header>
-
-            <section id="page-content" class="page-content">
-                <!-- Conteúdo dinâmico será carregado aqui -->
-                <h1>Bem-vindo ao NEXUS</h1>
-                <p>Selecione uma opção no menu.</p>
-            </section>
-        </main>
-    </div>
-
-    <!-- Scripts -->
-    <script src="assets/js/data.js"></script>
-    <script src="assets/js/settings.js"></script>
-    <script src="assets/js/charts.js"></script>
-    <script src="assets/js/renderer.js"></script>
-    <script src="assets/js/navigation.js"></script>
-    <script src="assets/js/app.js"></script>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navegação principal">
+      <a class="brand" href="#dashboard" aria-label="NEXUS início"><span class="brand-mark">N</span><span><b>NEXUS</b><small>OPERATIONS CENTER</small></span></a>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="main-nav">
+        <a href="#dashboard" data-page="dashboard" class="nav-link active"><span>◫</span> Visão geral</a>
+        <a href="#monitoring" data-page="monitoring" class="nav-link"><span>⌁</span> Monitoramento</a>
+        <a href="#servers" data-page="servers" class="nav-link"><span>▤</span> Servidores</a>
+        <a href="#network" data-page="network" class="nav-link"><span>⌘</span> Rede</a>
+        <a href="#analysis" data-page="analysis" class="nav-link"><span>◷</span> Análises</a>
+        <a href="#activities" data-page="activities" class="nav-link"><span>☷</span> Atividades</a>
+        <a href="#reports" data-page="reports" class="nav-link"><span>▧</span> Relatórios</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <a href="#settings" data-page="settings" class="nav-link"><span>⚙</span> Configurações</a>
+        <div class="user-card"><div class="avatar">NX</div><div><b>Administrador</b><small>Ambiente local</small></div><span class="online-dot"></span></div>
+      </div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">N</span><b>NEXUS</b></div>
+        <div class="breadcrumb"><span>Workspace</span><i>/</i><b id="current-section">Visão geral</b></div>
+        <div class="top-actions">
+          <label class="search-wrap" for="global-search"><span>⌕</span><input id="global-search" type="search" placeholder="Pesquisar nesta página..." autocomplete="off"></label>
+          <span class="clock" id="clock">--:--:--</span>
+          <button class="icon-button" id="refresh-button" type="button" title="Atualizar dados" aria-label="Atualizar dados">↻</button>
+        </div>
+      </header>
+      <section id="page-content" class="page-content" tabindex="-1" aria-live="polite"></section>
+      <footer class="app-footer"><span><i class="status-dot"></i> Interface operacional</span><span id="data-mode">Dados demonstrativos · sem conexão com servidores reais</span></footer>
+    </main>
+  </div>
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/settings.js" defer></script>
+  <script src="assets/js/charts.js" defer></script>
+  <script src="assets/js/renderer.js" defer></script>
+  <script src="assets/js/navigation.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
 </body>
 </html>
