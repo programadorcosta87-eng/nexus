@@ -1,4 +1,7 @@
 const NexusCharts = {
+  drawMultiLineChart(id,series){
+    const canvas=document.getElementById(id);if(!canvas||!series?.length)return;const rect=canvas.getBoundingClientRect();if(!rect.width||!rect.height)return;const dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(rect.width*dpr);canvas.height=Math.round(rect.height*dpr);const ctx=canvas.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);const w=rect.width,h=rect.height,pad=22;ctx.clearRect(0,0,w,h);ctx.strokeStyle="rgba(145,166,194,.13)";for(let i=0;i<4;i++){const y=pad+i*(h-pad*1.5)/3;ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(w-5,y);ctx.stroke();}series.forEach(item=>{const vals=item.values.map(Number);const coords=vals.map((v,i)=>({x:pad+i*(w-pad-8)/Math.max(1,vals.length-1),y:h-pad-v/100*(h-pad*1.7)}));ctx.beginPath();coords.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.strokeStyle=item.color;ctx.lineWidth=2.5;ctx.lineJoin="round";ctx.stroke();});
+  },
   drawLineChart(id,points,color="#39d9ee",suffix="%"){
     const canvas=document.getElementById(id);if(!canvas||!Array.isArray(points)||!points.length)return;
     const rect=canvas.getBoundingClientRect();if(!rect.width||!rect.height)return;
