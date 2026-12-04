@@ -23,10 +23,10 @@ Abra `index.html` em um navegador moderno ou publique os arquivos estáticos em 
 Com Node.js 22 ou superior, execute:
 
 ```bash
-node scripts/validate.mjs
+node scripts/validate.mjs && node scripts/runtime-tests.mjs
 ```
 
-O mesmo teste é executado automaticamente no GitHub Actions a cada envio para a branch principal e em pull requests.
+As duas verificações são executadas automaticamente no GitHub Actions a cada envio para a branch principal e em pull requests.
 
 ## Importante: dados demonstrativos
 
