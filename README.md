@@ -9,13 +9,24 @@ Dashboard web responsivo em HTML, CSS e JavaScript puro. Não utiliza framework,
 - Navegação por menu e endereço (hash).
 - Pesquisa/filtro na página atual.
 - Atualização automática configurável.
-- Preferências salvas no armazenamento local do navegador.
+- Preferências validadas e salvas no armazenamento local do navegador.
 - Exportação de inventário e métricas em CSV.
 - Layout adaptável a celulares, tablets e computadores.
+- Validação automática de sintaxe, recursos locais e páginas do menu pelo GitHub Actions.
 
 ## Executar
 
 Abra `index.html` em um navegador moderno ou publique os arquivos estáticos em qualquer hospedagem. Na Vercel, selecione **Other** e deixe o comando de build vazio.
+
+## Testes
+
+Com Node.js 22 ou superior, execute:
+
+```bash
+node scripts/validate.mjs
+```
+
+O mesmo teste é executado automaticamente no GitHub Actions a cada envio para a branch principal e em pull requests.
 
 ## Importante: dados demonstrativos
 
