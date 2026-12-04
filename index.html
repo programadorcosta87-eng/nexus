@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS | Digital Intelligence Dashboard</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">NEXUS</div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="active" data-page="dashboard">Visão Geral</a></li>
+                    <li><a href="#" data-page="monitoring">Monitoramento</a></li>
+                    <li><a href="#" data-page="servers">Servidores</a></li>
+                    <li><a href="#" data-page="network">Rede</a></li>
+                    <li><a href="#" data-page="analysis">Análises</a></li>
+                    <li><a href="#" data-page="activities">Atividades</a></li>
+                    <li><a href="#" data-page="reports">Relatórios</a></li>
+                    <li><a href="#" data-page="settings">Configurações</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content">
+            <header class="header">
+                <div class="search-box">
+                    <input type="text" placeholder="Pesquisar...">
+                </div>
+                <div class="user-info">
+                    <span id="clock">00:00:00</span>
+                    <div class="profile-avatar"></div>
+                </div>
+            </header>
+
+            <section id="page-content" class="page-content">
+                <!-- Conteúdo dinâmico será carregado aqui -->
+                <h1>Bem-vindo ao NEXUS</h1>
+                <p>Selecione uma opção no menu.</p>
+            </section>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/settings.js"></script>
+    <script src="assets/js/charts.js"></script>
+    <script src="assets/js/renderer.js"></script>
+    <script src="assets/js/navigation.js"></script>
+    <script src="assets/js/app.js"></script>
+</body>
+</html>

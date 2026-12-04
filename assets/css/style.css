@@ -1,0 +1,194 @@
+:root {
+    --bg-deep: #050508;
+    --surface-1: #101015;
+    --surface-2: #1c1c24;
+    --primary: #00f2ff;
+    --primary-glow: rgba(0, 242, 255, 0.2);
+    --text-main: #f0f0f0;
+    --text-dim: #a0a0b0;
+    --border: rgba(255, 255, 255, 0.1);
+    --radius: 12px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-deep);
+    color: var(--text-main);
+    height: 100vh;
+    overflow: hidden;
+}
+
+.app-container { display: flex; height: 100vh; }
+
+/* Sidebar Premium */
+.sidebar {
+    width: 280px;
+    background-color: var(--surface-1);
+    border-right: 1px solid var(--border);
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 50px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    text-shadow: 0 0 10px var(--primary-glow);
+}
+
+.sidebar nav ul li a {
+    display: block;
+    padding: 15px 20px;
+    color: var(--text-dim);
+    text-decoration: none;
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.sidebar nav ul li a:hover {
+    background-color: rgba(255,255,255,0.03);
+    color: var(--text-main);
+}
+
+.sidebar nav ul li a.active {
+    background-color: rgba(0, 242, 255, 0.1);
+    color: var(--primary);
+    box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+/* Header */
+.header {
+    height: 70px;
+    background-color: var(--bg-deep);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+}
+
+.search-box input {
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    padding: 10px 20px;
+    border-radius: var(--radius);
+    color: white;
+    width: 300px;
+}
+
+/* Content & Cards */
+.page-content { padding: 40px; overflow-y: auto; flex: 1; }
+
+h1 { margin-bottom: 30px; font-weight: 700; font-size: 28px; }
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.card {
+    background: linear-gradient(135deg, var(--surface-1), var(--surface-2));
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 30px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    backdrop-filter: blur(10px);
+}
+
+.card-title {
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.card-value {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+/* Componentes Premium */
+.btn {
+    padding: 12px 24px;
+    border-radius: var(--radius);
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 1px;
+    background: var(--surface-2);
+    color: var(--text-main);
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: var(--bg-deep);
+}
+
+.btn-primary:hover {
+    filter: brightness(1.2);
+    box-shadow: 0 0 15px var(--primary-glow);
+}
+
+.input-field {
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    padding: 12px;
+    border-radius: var(--radius);
+    color: white;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 5px;
+    margin-bottom: 15px;
+}
+
+/* Table Premium */
+.data-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 10px;
+}
+
+.data-table th, .data-table td {
+    padding: 20px;
+    background: var(--surface-1);
+}
+
+.data-table tr td:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+.data-table tr td:last-child { border-radius: 0 var(--radius) var(--radius) 0; }
+
+.status-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.status-badge.ativo { background: rgba(0, 255, 100, 0.1); color: #00ff64; }
+.status-badge.manutenção { background: rgba(255, 165, 0, 0.1); color: #ff9800; }
+
+/* Correções de Responsividade */
+@media (max-width: 768px) {
+    .app-container { flex-direction: column; }
+    .sidebar { width: 100%; height: auto; border-right: none; border-bottom: 1px solid var(--border); padding: 20px; }
+    .header { padding: 0 20px; }
+    .search-box input { width: 100%; }
+    .page-content { padding: 20px; }
+    .dashboard-grid { grid-template-columns: 1fr; }
+}
+
+img, canvas, video, table { max-width: 100%; }
